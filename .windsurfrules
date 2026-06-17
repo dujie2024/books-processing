@@ -37,3 +37,63 @@ OPENAI_API_KEY=sk-10d45e86a73449f292d9503406401ace
 ## 测试配置
 
 配置完成后，重启 Windsurf，在右下角模型选择器中应该能看到 DeepSeek 模型。
+
+---
+
+## 🔧 全局技能：一键上传代码到 GitHub
+
+### 项目配置信息
+- **GitHub 用户名**: `dujie2024`
+- **GitHub 邮箱**: `158682035@qq.com`
+- **默认 Token**: `你的GitHubToken`  # 请替换为你的 GitHub Token（在 docs/GitHub操作记录.md 中查看）
+- **默认代理**: `http://127.0.0.1:7890`
+
+### 使用 PowerShell 一键上传（通用，任何项目可用）
+
+```powershell
+# 进入项目目录，然后运行：
+f:\workspace\个人相关\书籍处理\code\Upload-To-GitHub.ps1 -RepoName "仓库名" -Description "描述" -Private -Proxy "http://127.0.0.1:7890"
+
+# 简写版（公开仓库）：
+f:\workspace\个人相关\书籍处理\code\Upload-To-GitHub.ps1 -RepoName "my-project"
+
+# 私有仓库 + 代理：
+f:\workspace\个人相关\书籍处理\code\Upload-To-GitHub.ps1 -RepoName "my-project" -Private -Proxy "http://127.0.0.1:7890"
+```
+
+### 让 AI 自动上传的规则
+当用户在任何项目中要求我"上传代码到 GitHub"时，我应该：
+1. 检查当前目录是否是 Git 仓库，如不是则 `git init`
+2. 配置 Git 用户信息（使用上方配置）
+3. 添加所有文件（`git add --all`）
+4. 提交代码（`git commit -m "..."`）
+5. 使用 GitHub API 创建仓库（Token 在配置中）
+6. 设置远程仓库并推送（如需要代理则配置代理）
+7. 推送完成后清理代理设置
+
+### 手动操作命令参考
+
+**首次上传新项目：**
+```bash
+git init
+git config user.name "dujie2024"
+git config user.email "158682035@qq.com"
+git add .
+git commit -m "初始提交"
+# 设置代理（如需要）
+git config http.proxy http://127.0.0.1:7890
+git config https.proxy http://127.0.0.1:7890
+# 推送
+git remote add origin https://dujie2024:TOKEN@github.com/dujie2024/仓库名.git
+git push -u origin master
+# 清理代理
+git config --unset http.proxy
+git config --unset https.proxy
+```
+
+**日常更新（已有仓库）：**
+```bash
+git add .
+git commit -m "更新说明"
+git push
+```
