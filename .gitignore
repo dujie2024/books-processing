@@ -1,0 +1,62 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+.venv/
+venv/
+ENV/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 处理输出（不上传）
+output/
+test_output/
+学生版/
+*.pdf
+
+# 临时文件
+*.log
+*.tmp
+*.bak
+*.backup
+.DS_Store
+Thumbs.db
+
+# 敏感信息（如果有）
+.env
+config.ini
+
+# 历史文档（不上传）
+待清理文档/
+
+# 检查报告（临时文件，不上传）
+最终检查报告.md
+文档精简建议-真实版.md
+
+# OCR模型缓存（太大，不上传）
+.EasyOCR/

@@ -1,0 +1,39 @@
+# Windsurf 配置说明
+
+## DeepSeek API 配置
+
+由于 Windsurf 的自定义模型配置可能需要通过 UI 设置，请按以下步骤操作：
+
+### 方法1：通过 Windsurf UI 配置（推荐）
+
+1. 打开 Windsurf 设置：`Ctrl+,`
+2. 搜索 `AI` 或 `Chat`
+3. 找到 `Custom Model Providers` 或 `OpenAI Compatible`
+4. 添加配置：
+   - **Provider**: OpenAI Compatible
+   - **Base URL**: `https://api.deepseek.com/v1`
+   - **API Key**: `sk-10d45e86a73449f292d9503406401ace`
+   - **Model**: `deepseek-v4-pro` 或 `deepseek-v4-flash`
+5. 保存并重启 Windsurf
+
+### 方法2：使用环境变量
+
+在系统环境变量中添加：
+```
+OPENAI_API_BASE=https://api.deepseek.com/v1
+OPENAI_API_KEY=sk-10d45e86a73449f292d9503406401ace
+```
+
+### 方法3：项目级配置
+
+在项目根目录创建 `.env` 文件：
+```
+OPENAI_API_BASE=https://api.deepseek.com/v1
+OPENAI_API_KEY=sk-10d45e86a73449f292d9503406401ace
+```
+
+---
+
+## 测试配置
+
+配置完成后，重启 Windsurf，在右下角模型选择器中应该能看到 DeepSeek 模型。

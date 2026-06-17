@@ -1,0 +1,35 @@
+# ============================================
+# PDF答案隐藏工具 - Python依赖库
+# ============================================
+# 更新时间：2026年6月17日
+# Python版本：3.12+
+# ============================================
+
+# 图像处理
+opencv-python>=4.13.0        # OpenCV - 图像处理和计算机视觉（颜色检测、轮廓检测）
+numpy>=2.4.0                 # NumPy - 数值计算和数组操作
+Pillow>=12.0.0               # PIL - 图像读取、处理和保存
+
+# OCR识别
+easyocr>=1.7.2               # EasyOCR - 中文OCR识别（答案框验证、例题标志检测）
+
+# PDF处理
+PyMuPDF>=1.27.0              # PyMuPDF - PDF转图片、图片转PDF
+
+# 深度学习框架（OCR依赖）
+# 注意：默认安装CPU版本，GPU版本需要单独安装
+torch>=2.0.0                 # PyTorch - 深度学习框架（EasyOCR依赖）
+torchvision>=0.15.0          # TorchVision - 计算机视觉库（EasyOCR依赖）
+
+# ============================================
+# GPU加速（可选，推荐）
+# ============================================
+# 如需GPU加速，请先卸载CPU版本，然后安装GPU版本：
+# pip uninstall torch torchvision -y
+# pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+#
+# GPU要求：
+# - NVIDIA GPU
+# - CUDA 12.1+
+# - 显存 2GB+
+# ============================================
